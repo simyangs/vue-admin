@@ -1,0 +1,40 @@
+.base-checkbox {
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+  user-select: none;
+  gap: 8px;
+}
+.base-checkbox__original {
+  display: none;
+}
+.base-checkbox__inner {
+  width: 16px;
+  height: 16px;
+  border: 1px solid #dcdfe6;
+  border-radius: 2px;
+  position: relative;
+  transition: 0.2s;
+}
+.is-checked .base-checkbox__inner {
+  background-color: var(--hw-color-primary);
+  border-color: var(--hw-color-primary);
+}
+.is-checked .base-checkbox__inner::after {
+  content: '✓';
+  position: absolute;
+  color: white;
+  font-size: 12px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.is-small .base-checkbox__inner {
+  width: 14px;
+  height: 14px;
+}
+.is-large .base-checkbox__inner {
+  width: 20px;
+  height: 20px;
+}

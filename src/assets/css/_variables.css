@@ -1,0 +1,20 @@
+/* src/assets/styles/_variables.css */
+:root {
+  /* 메인 컬러: 한화 오렌지 */
+  --hw-color-primary: #f37321;
+  --hw-color-primary-hover: #e2620f;
+  --hw-color-primary-light: #fff1e6;
+
+  /* 텍스트 및 무채색 */
+  --hw-color-black: #222222; /* 메인 텍스트 */
+  --hw-color-gray: #767676; /* 서브 텍스트 */
+  --hw-color-border: #d9d9d9; /* 기본 테두리 */
+  --hw-color-disabled: #f5f5f5; /* 비활성화 배경 */
+
+  /* 상태 컬러 */
+  --hw-color-error: #e63946;
+  --hw-color-success: #2a9d8f;
+
+  /* 수치 */
+  --hw-border-radius: 4px; /* 한화는 비교적 깔끔한 각진 느낌의 4px 선호 */
+}

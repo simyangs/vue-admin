@@ -1,0 +1,41 @@
+/* 전역 초기화 및 변수 */
+:root {
+  /* 한화 브랜드 컬러 */
+  --hw-orange: #f37321;
+  --hw-orange-hover: #d65a0d;
+  --hw-orange-light: #fff5ee;
+
+  /* 무채색 (신뢰감을 주는 다크 그레이) */
+  --hw-text-main: #222222;
+  --hw-text-sub: #666666;
+  --hw-text-dis: #b2b2b2;
+  --hw-border: #e5e5e5;
+  --hw-border-active: #f37321;
+  --hw-bg-gray: #f9f9f9;
+
+  /* 상태 컬러 */
+  --hw-error: #ff4d4f;
+  --hw-success: #52c41a;
+
+  /* 수치 가이드 */
+  --hw-radius: 4px; /* 지나치게 둥글지 않은 깔끔한 곡률 */
+  --hw-font-main: 'Pretendard', 'Noto Sans KR', sans-serif;
+
+  --admin-input-height: 32px; /* 기존 48px -> 32px로 축소 */
+  --admin-font-size: 13px; /* 기본 15px -> 13px로 축소 */
+  --admin-label-width: 120px; /* 좌측 라벨 고정 너비 */
+}
+
+/* 모든 요소에 border-box 적용 */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  font-family: var(--hw-font-main);
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  font-size: var(--admin-font-size);
+  background-color: #f4f7f9;
+}
