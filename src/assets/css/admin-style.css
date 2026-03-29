@@ -192,6 +192,7 @@ html {
   border: 1px solid var(--hw-border);
   padding: 16px 20px;
   border-radius: 4px;
+  flex-shrink: 0;
 }
 
 .filter-flex-container {
@@ -235,4 +236,250 @@ html {
     border-top: 1px dashed #eee;
     padding-top: 12px;
   }
+}
+
+/* 1. 테이블 전체 컨테이너 */
+.base-table-container {
+  width: 100%;
+  height: 100%;
+  /* 부모인 .content-view의 높이에 맞게 스크롤 발생 */
+  overflow: auto;
+  border: 1px solid #e1e4e8;
+  border-radius: 4px;
+  background: #fff;
+  /* 가로 스크롤 시 헤더 고정을 위해 필요 */
+  position: relative;
+}
+
+.base-table {
+  width: 100%;
+  border-collapse: collapse;
+  /* [중요] 컬럼 너비를 칼같이 지키고 성능을 높임 */
+  table-layout: fixed;
+}
+
+/* 2. 헤더 스타일 (Sticky Header) */
+.base-table thead th {
+  /* [핵심] 스크롤 내려도 상단 고정 */
+  position: sticky;
+  top: 0;
+  z-index: 10;
+
+  height: 38px;
+  background-color: #f8f9fa; /* 배경색이 있어야 아래 데이터가 안 비침 */
+  border-bottom: 1px solid #e1e4e8;
+  padding: 0 12px;
+
+  color: #333;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* 3. 바디 스타일 */
+.base-table tbody td {
+  height: 36px; /* 관리자 표준 높이 */
+  padding: 0 12px;
+  border-bottom: 1px solid #f0f0f0;
+
+  color: #555;
+  font-size: 13px;
+
+  /* [중요] 내용이 너무 길면 말줄임표(...) 처리 */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 4. 인터랙션: 마우스 호버 */
+.base-table tbody tr:hover td {
+  background-color: #fff9f5; /* 한화 오렌지 아주 연한 톤 */
+  cursor: default;
+}
+
+/* 5. 체크박스 전용 스타일 */
+.base-table input[type='checkbox'] {
+  cursor: pointer;
+  width: 16px;
+  height: 16px;
+  accent-color: var(--hw-orange); /* 체크박스 색상 통일 */
+}
+
+/* 6. 데이터 없음(Empty) 상태 */
+.empty-row {
+  height: 200px !important;
+  text-align: center;
+  color: #999;
+  background-color: #fff !important;
+}
+
+/* 7. 가로/세로 정렬 유틸리티 */
+.text-left {
+  text-align: left;
+}
+.text-center {
+  text-align: center;
+}
+.text-right {
+  text-align: right;
+}
+
+.base-pagination-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 0;
+  background-color: #fff;
+}
+
+.pagination-left,
+.pagination-right {
+  flex: 1;
+}
+
+.total-text {
+  font-size: 13px;
+  color: #666;
+}
+.total-text strong {
+  color: var(--hw-orange);
+}
+
+.limit-select {
+  height: 30px;
+  border: 1px solid #dcdfe6;
+  border-radius: 2px;
+  font-size: 13px;
+  padding: 0 4px;
+  color: #606266;
+  margin-left: 8px;
+}
+
+.pagination-center {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.nav-btn,
+.page-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 30px;
+  height: 30px;
+  border: 1px solid #dcdfe6;
+  background: #fff;
+  font-size: 13px;
+  color: #606266;
+  cursor: pointer;
+}
+
+.nav-btn:disabled {
+  background: #f5f7fa;
+  color: #c0c4cc;
+  cursor: not-allowed;
+}
+
+.nav-btn:not(:disabled):hover,
+.page-btn:hover {
+  border-color: var(--hw-orange);
+  color: var(--hw-orange);
+}
+
+/* 활성화 페이지: 한화 오렌지 */
+.page-btn.active {
+  background-color: var(--hw-orange);
+  border-color: var(--hw-orange);
+  color: #fff;
+  font-weight: bold;
+}
+
+.page-numbers {
+  display: flex;
+  gap: 4px;
+}
+
+.table-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0; /* 푸터도 자기 높이 유지 */
+  padding-top: 8px;
+}
+
+.footer-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.total-text {
+  font-size: 13px;
+  color: #666;
+}
+
+.limit-select {
+  height: 32px;
+  border: 1px solid #dcdfe6;
+  border-radius: 2px;
+  font-size: 13px;
+  padding: 0 4px;
+}
+
+.footer-right {
+  width: 150px;
+} /* 왼쪽과 대칭을 맞추기 위한 여백 */
+
+.page-container {
+  display: flex;
+  flex-direction: column;
+  /* 부모인 .content-view가 이미 높이 100%이므로 꽉 채웁니다 */
+  height: 100%;
+  gap: 16px;
+}
+
+.table-section {
+  flex: 1; /* [핵심] 남은 공간을 모두 차지함 */
+  min-height: 0; /* [중요] 이 설정이 있어야 내부 테이블이 부모를 터뜨리지 않고 스크롤이 생김 */
+  display: flex;
+  flex-direction: column;
+}
+
+.table-utility-bar {
+  flex-shrink: 0; /* 버튼 영역은 줄어들지 않음 */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 8px;
+}
+
+.total-count {
+  font-size: 13px;
+  color: #666;
+}
+
+.total-count strong {
+  color: var(--hw-orange); /* 한화 오렌지로 포인트 */
+  font-weight: 700;
+}
+
+.right-actions {
+  display: flex;
+  gap: 8px; /* 버튼 사이 간격 */
+}
+
+/* 엑셀 버튼은 보통 초록색이나 회색 계열로 포인트를 주기도 합니다 */
+.btn-excel:hover {
+  color: #2e7d32;
+  border-color: #2e7d32;
+}
+
+:deep(.base-table-container) {
+  height: 100%;
+}
+
+/* BaseTable 컴포넌트가 부모 높이를 꽉 채우도록 설정 */
+.flex-table {
+  height: 100%;
 }
